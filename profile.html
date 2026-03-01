@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile - Skill Swap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .profile-wrapper {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .profile-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .section-sub {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .avatar-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #2e7d7f;
+    }
+
+    .change-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #2e7d7f;
+      background: white;
+      color: #2e7d7f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .change-btn:hover {
+      background: #f0fdfd;
+    }
+
+    .profile-card input,
+    .profile-card textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      margin-bottom: 10px;
+      font-family: Inter;
+    }
+
+    .profile-card textarea {
+      resize: none;
+    }
+
+    .profile-card small {
+      display: block;
+      color: #6b7280;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .row div {
+      flex: 1;
+    }
+
+    .save-btn {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #2e7d7f;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .save-btn:hover {
+      background: #25696a;
+    }
+  </style>
+</head>
+
+<body onload="checkAuth(); loadProfile();">
+
+<div class="navbar">
+  <div class="logo" onclick="location.href='index.html'">
+    <span onclick="location.href='index.html'">Skill Swap</span>
+  </div>
+
+  <div class="nav-links">
+    <span onclick="location.href='explorepage.html'">Explore</span>&nbsp;&nbsp;
+    <span onclick="location.href='dashboard.html'">Dashboard</span>&nbsp;&nbsp;&nbsp;
+    <span class="active">Profile</span>
+  </div>
+
+  <button class="primary-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="profile-wrapper">
+
+  <div class="profile-title">Edit Profile</div>
+
+  <div class="profile-card">
+
+    <div class="section-title">Public Profile</div>
+    <div class="section-sub">
+      This is how others will see you on the site.
+    </div>
+
+
+    <div class="avatar-row">
+      <img id="avatarPreview"
+           class="avatar-img"
+           src="https://i.pravatar.cc/150?img=5">
+
+      <button class="change-btn"
+              onclick="document.getElementById('avatarInput').click()">
+        Change Avatar
+      </button>
+
+      <input type="file"
+             id="avatarInput"
+             accept="image/*"
+             style="display:none"
+             onchange="previewAvatar(event)">
+    </div>
+
+    <!-- Username -->
+    <label>Username</label>
+    <input type="text"
+           id="username"
+           placeholder="Enter username">
+    <small>This is your public display name.</small>
+
+    <!-- Bio -->
+    <label>Bio</label>
+    <textarea id="bio"
+              rows="3"
+              placeholder="Write something about yourself..."></textarea>
+
+    <!-- Skills Row -->
+    <div class="row">
+      <div>
+        <label>Skills I Can Teach</label>
+        <input type="text"
+               id="teachSkills"
+               placeholder="React, JavaScript, CSS">
+      </div>
+
+      <div>
+        <label>Skills I Want to Learn</label>
+        <input type="text"
+               id="learnSkills"
+               placeholder="UI Design, Node.js">
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveProfile()">
+      Save Changes
+    </button>
+
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script src="js/script.js"></script>
+
+<script>
+function previewAvatar(event) {
+  const reader = new FileReader();
+  reader.onload = function () {
+    document.getElementById("avatarPreview").src = reader.result;
+  };
+  reader.readAsDataURL(event.target.files[0]);
+}
+
+function saveProfile() {
+  const data = {
+    username: document.getElementById("username").value,
+    bio: document.getElementById("bio").value,
+    teach: document.getElementById("teachSkills").value,
+    learn: document.getElementById("learnSkills").value,
+    avatar: document.getElementById("avatarPreview").src
+  };
+
+  localStorage.setItem("profileData", JSON.stringify(data));
+  alert("Profile updated successfully!");
+}
+
+function loadProfile() {
+  const saved = JSON.parse(localStorage.getItem("profileData"));
+  if (saved) {
+    document.getElementById("username").value = saved.username || "";
+    document.getElementById("bio").value = saved.bio || "";
+    document.getElementById("teachSkills").value = saved.teach || "";
+    document.getElementById("learnSkills").value = saved.learn || "";
+    document.getElementById("avatarPreview").src = saved.avatar || "https://i.pravatar.cc/150?img=5";
+  }
+}
+</script>
+
+</body>
+</html>

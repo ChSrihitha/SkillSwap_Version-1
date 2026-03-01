@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign In - Skill Swap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f4f6f8;
+      color:#2c3e50;
+    }
+
+    .navbar{
+      padding:18px 60px;
+      background:white;
+      border-bottom:1px solid #e0e0e0;
+      font-family:'Playfair Display',serif;
+      font-size:22px;
+      color:#2e7d7f;
+    }
+
+    .container{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:90vh;
+    }
+
+    .card{
+      background:white;
+      width:420px;
+      padding:40px;
+      border-radius:15px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .card h2{
+      font-family:'Playfair Display',serif;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      color:#5f6c7b;
+      margin-bottom:25px;
+      font-size:14px;
+    }
+
+    label{
+      font-size:14px;
+      font-weight:500;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      margin-bottom:18px;
+      border-radius:8px;
+      border:1px solid #d0d7de;
+    }
+
+    input:focus{
+      outline:none;
+      border-color:#2e7d7f;
+      box-shadow:0 0 0 2px rgba(46,125,127,0.1);
+    }
+
+    .btn{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      background:#2e7d7f;
+      color:white;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#25696a;
+    }
+
+    .bottom{
+      text-align:center;
+      margin-top:18px;
+      font-size:14px;
+    }
+
+    .bottom a{
+      color:#2e7d7f;
+      text-decoration:none;
+      font-weight:500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar"><span onclick="location.href='index.html'">⬡ Skill Swap</span></div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Sign In</h2>
+      <p>Welcome back to Skill Swap</p>
+
+      <form onsubmit="return loginUser()">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="your@email.com" required>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <button class="btn">Sign In</button>
+      </form>
+
+      <div class="bottom">
+        Don't have an account? <a href="register.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+function loginUser(){
+  localStorage.setItem("loggedIn", "true");
+  window.location.href = "dashboard.html";
+  return false;
+}
+</script>
+
+</body>
+</html>

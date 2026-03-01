@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Skill Swap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f4f6f8;
+      color:#2c3e50;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 60px;
+      background:white;
+      border-bottom:1px solid #e0e0e0;
+    }
+
+    .logo{
+      font-family:'Playfair Display',serif;
+      font-size:22px;
+      color:#2e7d7f;
+      cursor:pointer;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      font-weight:500;
+    }
+
+    .nav-links span{
+      cursor:pointer;
+      color:#5f6c7b;
+    }
+
+    .nav-links .active{
+      color:#2e7d7f;
+      font-weight:600;
+    }
+
+    /* CONTENT */
+    .content{
+      padding:40px 60px;
+    }
+
+    .content h2{
+      font-family:'Playfair Display',serif;
+      margin-bottom:20px;
+    }
+
+    /* CARD */
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-3px);
+    }
+
+    .status{
+      font-weight:600;
+    }
+
+    .status.pending{
+      color:#f39c12;
+    }
+
+    .status.accepted{
+      color:#2e7d7f;
+    }
+
+    .btn{
+      padding:8px 16px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      margin-right:10px;
+      margin-top:10px;
+      transition:0.3s;
+    }
+
+    .accept{
+      background:#2e7d7f;
+      color:white;
+    }
+
+    .accept:hover{
+      background:#25696a;
+    }
+
+    .message{
+      background:#e0e0e0;
+    }
+
+    .message:hover{
+      background:#d0d0d0;
+    }
+
+    .disabled{
+      background:#bdbdbd;
+      cursor:not-allowed;
+      color:white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo" onclick="location.href='index.html'">
+    Skill Swap
+  </div>
+
+  <div class="nav-links">
+    <span onclick="location.href='explore.html'">Explore</span>
+    <span class="active">Dashboard</span>
+    <span onclick="location.href='profile.html'">Profile</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <h2>Incoming Requests</h2>
+  <div id="requestsContainer"></div>
+</div>
+
+<script>
+
+async function loadRequests() {
+  try {
+    const res = await fetch("http://localhost:5000/requests");
+    const data = await res.json();
+
+    const container = document.getElementById("requestsContainer");
+    container.innerHTML = "";
+
+    if(data.length === 0){
+      container.innerHTML = "<p>No requests yet.</p>";
+      return;
+    }
+
+    data.forEach(req => {
+
+      let statusClass = req.status === "accepted" ? "accepted" : "pending";
+
+      let actionButtons = "";
+
+      if(req.status === "pending"){
+        actionButtons = `
+          <button class="btn accept"
+            onclick="acceptRequest('${req._id}')">
+            Accept
+          </button>
+        `;
+      } else {
+        actionButtons = `
+          <button class="btn disabled" disabled>
+            Session Started
+          </button>
+        `;
+      }
+
+      container.innerHTML += `
+        <div class="card">
+          <strong>${req.sender}</strong> wants to swap 
+          <b>${req.skillOffered}</b> for 
+          <b>${req.skillWanted}</b>
+          <br><br>
+          Status: 
+          <span class="status ${statusClass}">
+            ${req.status}
+          </span>
+          <br>
+          ${actionButtons}
+          <button class="btn message"
+            onclick="goToChat('${req._id}')">
+            Message
+          </button>
+        </div>
+      `;
+    });
+
+  } catch (error) {
+    alert("Backend not running! Start server.js first.");
+  }
+}
+
+
+async function acceptRequest(id) {
+  const res = await fetch(`http://localhost:5000/accept-request/${id}`, {
+    method: "POST"
+  });
+
+  const data = await res.json();
+
+  alert("Meeting Link Generated:\n" + data.meetingLink);
+
+  loadRequests();
+}
+
+function goToChat(id) {
+  window.location.href = `chat.html?requestId=${id}`;
+}
+
+window.onload = loadRequests;
+
+</script>
+
+</body>
+</html>

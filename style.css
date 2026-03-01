@@ -1,0 +1,193 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f4f6f8;
+  color: #2c3e50;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo h2 {
+  font-family: 'Playfair Display', serif;
+  color: #2e7d7f;
+}
+
+.nav-buttons button {
+  margin-left: 12px;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #2e7d7f;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #25696a;
+}
+
+.btn-outline {
+  background: white;
+  border: 1px solid #2e7d7f;
+  color: #2e7d7f;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-outline:hover {
+  background-color: #f1fdfd;
+}
+
+.large {
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 60px;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: #2e7d7f;
+}
+
+.hero-text p {
+  margin-bottom: 24px;
+  font-size: 16px;
+  color: #5f6c7b;
+}
+
+.hero-buttons {
+  margin-bottom: 20px;
+}
+
+.hero-buttons button {
+  margin-right: 10px;
+}
+
+.hero-features {
+  font-size: 14px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.green-dot { color: green; }
+.blue-dot { color: blue; }
+.orange-dot { color: orange; }
+
+/* Hero Image */
+.hero-image img {
+  width: 450px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Why Section */
+.why {
+  text-align: center;
+  padding: 80px 60px;
+}
+
+.why h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.why-sub {
+  color: #5f6c7b;
+  margin-bottom: 50px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  width: 280px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+/* CTA Section */
+.cta {
+  background-color: #2e7d7f;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  margin-bottom: 30px;
+}
+
+.btn-cta {
+  background-color: #e6c8b2;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-cta:hover {
+  background-color: #d8b19a;
+}

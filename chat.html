@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat - Skill Swap</title>
+</head>
+<body style="font-family:Inter; padding:40px; background:#f4f6f8;">
+
+<h2>Structured Learning Session</h2>
+<div id="chatBox"></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const requestId = params.get("requestId");
+
+fetch(`http://localhost:5000/chat/${requestId}`)
+  .then(res => res.json())
+  .then(data => {
+    const chatBox = document.getElementById("chatBox");
+
+    chatBox.innerHTML += `
+      <h3>Meeting Link:</h3>
+      <a href="${data.meetingLink}" target="_blank">
+        ${data.meetingLink}
+      </a>
+      <hr>
+    `;
+
+    data.messages.forEach(msg => {
+      chatBox.innerHTML += `
+        <div style="margin-bottom:20px; background:white; padding:15px; border-radius:10px;">
+          <b>Q:</b> ${msg.question}<br>
+          <b>A:</b> ${msg.answer}
+        </div>
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>

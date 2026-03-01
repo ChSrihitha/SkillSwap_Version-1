@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Explore - Skill Swap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f4f6f8;
+      color:#2c3e50;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 60px;
+      background:white;
+      border-bottom:1px solid #e0e0e0;
+    }
+
+    .logo{
+      font-family:'Playfair Display',serif;
+      font-size:22px;
+      color:#2e7d7f;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      font-weight:500;
+    }
+
+    .nav-links span{
+      cursor:pointer;
+      color:#5f6c7b;
+    }
+
+    .nav-links .active{
+      color:#2e7d7f;
+    }
+
+    .get-btn{
+      background:#2e7d7f;
+      color:white;
+      padding:8px 18px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    /* LAYOUT */
+    .layout{
+      display:flex;
+      padding:40px 60px;
+      gap:40px;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      width:250px;
+    }
+
+    .sidebar h3{
+      font-family:'Playfair Display',serif;
+      margin-bottom:20px;
+    }
+
+    .filter-group{
+      margin-bottom:30px;
+    }
+
+    .filter-group label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      cursor:pointer;
+    }
+
+    /* MAIN CONTENT */
+    .main{
+      flex:1;
+    }
+
+    .main h1{
+      font-family:'Playfair Display',serif;
+      margin-bottom:10px;
+    }
+
+    .main p{
+      color:#5f6c7b;
+      margin-bottom:20px;
+    }
+
+    .search{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #d0d7de;
+      margin-bottom:30px;
+    }
+
+    .search:focus{
+      outline:none;
+      border-color:#2e7d7f;
+    }
+
+    /* CARDS */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .level{
+      text-align:right;
+      font-size:12px;
+      color:#5f6c7b;
+      margin-bottom:10px;
+    }
+
+    .avatar{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#ddd;
+      margin-bottom:10px;
+    }
+
+    .rating{
+      font-size:14px;
+      margin-bottom:10px;
+    }
+
+    .rating span{
+      color:orange;
+    }
+
+    .card h3{
+      font-family:'Playfair Display',serif;
+      margin-bottom:5px;
+    }
+
+    .offer{
+      color:#2e7d7f;
+      font-weight:500;
+      margin-bottom:8px;
+    }
+
+    .desc{
+      font-size:14px;
+      color:#5f6c7b;
+      margin-bottom:15px;
+    }
+
+    .btn{
+      width:100%;
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      background:#2e7d7f;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#25696a;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo"><span onclick="location.href='index.html'">Skill Swap</span> </div>
+
+  <div class="nav-links">
+    <span class="active">Explore</span>
+    <span onclick="goDashboard()">Dashboard</span>
+    <span onclick="window.location.href = 'profile.html'">Profile</span>
+  </div>
+
+  <button class="get-btn">Get Started</button>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>Filters</h3>
+
+    <div class="filter-group">
+      <strong>Skill Level</strong><br><br>
+      <label><input type="checkbox" value="Beginner" onchange="filterCards()"> Beginner</label>
+      <label><input type="checkbox" value="Intermediate" onchange="filterCards()"> Intermediate</label>
+      <label><input type="checkbox" value="Expert" onchange="filterCards()"> Advanced</label>
+    </div>
+
+    <div class="filter-group">
+      <strong>Availability</strong><br><br>
+      <label><input type="checkbox"> Weekends</label>
+      <label><input type="checkbox"> Weekdays</label>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <h1>Explore Skills</h1>
+    <p>Find the perfect mentor for your next goal.</p>
+
+    <input type="text" id="searchInput" class="search" placeholder="Search by skill or name..." onkeyup="searchCards()">
+
+    <div class="cards" id="cardsContainer">
+
+      <!-- CARD -->
+      <div class="card" data-name="Alex Morgan" data-skill="React Development" data-level="Expert">
+        <div class="level">Expert</div>
+        <div class="avatar"></div>
+        <div class="rating"><span>★</span> 4.9 (24)</div>
+        <h3>Alex Morgan</h3>
+        <div class="offer">Offers: React Development</div>
+        <div class="desc">Senior Frontend Engineer with 6 years experience.</div>
+        <button class="btn"onclick="sendRequest('Alex Morgan','React Development')">Request Swap →</button>
+      </div>
+
+      <div class="card" data-name="Sarah Chen" data-skill="Digital Photography" data-level="Advanced">
+        <div class="level">Advanced</div>
+        <div class="avatar"></div>
+        <div class="rating"><span>★</span> 4.8 (18)</div>
+        <h3>Sarah Chen</h3>
+        <div class="offer">Offers: Digital Photography</div>
+        <div class="desc">Professional photographer specializing in portraits.</div>
+       <button class="btn"onclick="sendRequest('Sarah Chen','Digital Photography')">Request Swap →</button>
+      </div>
+
+      <div class="card" data-name="David Kim" data-skill="Python Programming" data-level="Intermediate">
+        <div class="level">Intermediate</div>
+        <div class="avatar"></div>
+        <div class="rating"><span>★</span> 4.7 (31)</div>
+        <h3>David Kim</h3>
+        <div class="offer">Offers: Python Programming</div>
+        <div class="desc">Data scientist who loves teaching Python.</div>
+        <button class="btn"onclick="sendRequest('David Kim','Python Programming')">Request Swap →</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+<script>
+
+function goDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+function searchCards(){
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card=>{
+    let name = card.dataset.name.toLowerCase();
+    let skill = card.dataset.skill.toLowerCase();
+
+    if(name.includes(input) || skill.includes(input)){
+      card.style.display="block";
+    }else{
+      card.style.display="none";
+    }
+  });
+}
+
+function filterCards(){
+  let checked = [...document.querySelectorAll('.sidebar input[type="checkbox"]:checked')]
+                 .map(cb=>cb.value);
+
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card=>{
+    let level = card.dataset.level;
+    if(checked.length === 0 || checked.includes(level)){
+      card.style.display="block";
+    } else {
+      card.style.display="none";
+    }
+  });
+}
+
+
+// ================= BACKEND INTEGRATION =================
+
+async function sendRequest(receiverName, skillWanted) {
+  try {
+    const response = await fetch("http://localhost:5000/create-request", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        sender: "StudentUser",
+        receiver: receiverName,
+        skillOffered: "Java Programming",
+        skillWanted: skillWanted
+      })
+    });
+
+    const data = await response.json();
+
+    if(response.ok){
+      alert("Request sent successfully!");
+    } else {
+      alert("Something went wrong!");
+    }
+
+  } catch (error) {
+    alert("Backend not running! Start server.js first.");
+  }
+}
+
+</script>
+</body>
+</html>
